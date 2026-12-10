@@ -114,6 +114,7 @@ _STRUCTS: Final[dict[str, Struct]] = {
     "PyThreadStateToken": OpaqueStruct(
         name="PyThreadStateToken", added=PyVersion(major=3, minor=15)
     ),
+    "PyListBuilder": OpaqueStruct(name="PyListBuilder", added=PyVersion(major=3, minor=16)),
 }
 _FUNCTIONS: Final[dict[Symbol, Function]] = {
     Symbol(name="PyType_FromSpec", visibility=None): Function(
@@ -5148,6 +5149,54 @@ _FUNCTIONS: Final[dict[Symbol, Function]] = {
     ),
     Symbol(name="PyUnicodeWriter_DecodeUTF8Stateful", visibility=None): Function(
         symbol=Symbol(name="PyUnicodeWriter_DecodeUTF8Stateful", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Create", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Create", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Finish", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Finish", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Discard", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Discard", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Append", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Append", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_AppendSteal", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_AppendSteal", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Extend", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Extend", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_ExtendArray", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_ExtendArray", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_ExtendArraySteal", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_ExtendArraySteal", visibility=None),
         added=PyVersion(major=3, minor=16),
         ifdef=None,
         abi_only=False,
