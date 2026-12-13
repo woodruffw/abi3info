@@ -114,6 +114,7 @@ _STRUCTS: Final[dict[str, Struct]] = {
     "PyThreadStateToken": OpaqueStruct(
         name="PyThreadStateToken", added=PyVersion(major=3, minor=15)
     ),
+    "PyListBuilder": OpaqueStruct(name="PyListBuilder", added=PyVersion(major=3, minor=16)),
 }
 _FUNCTIONS: Final[dict[Symbol, Function]] = {
     Symbol(name="PyType_FromSpec", visibility=None): Function(
@@ -5152,6 +5153,66 @@ _FUNCTIONS: Final[dict[Symbol, Function]] = {
         ifdef=None,
         abi_only=False,
     ),
+    Symbol(name="PyListBuilder_Create", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Create", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Finish", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Finish", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Discard", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Discard", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Append", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Append", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_AppendSteal", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_AppendSteal", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Extend", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Extend", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_ExtendArray", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_ExtendArray", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_ExtendArraySteal", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_ExtendArraySteal", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyFrozenDict_New", visibility=None): Function(
+        symbol=Symbol(name="PyFrozenDict_New", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyDict_AsFrozenDictAndClear", visibility=None): Function(
+        symbol=Symbol(name="PyDict_AsFrozenDictAndClear", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
 }
 _MACROS: Final[dict[str, Macro]] = {
     "Py_tp_dealloc": Macro(name="Py_tp_dealloc", added=PyVersion(major=3, minor=2)),
@@ -5421,6 +5482,12 @@ _MACROS: Final[dict[str, Macro]] = {
     "PySlot_PTR_STATIC": Macro(name="PySlot_PTR_STATIC", added=PyVersion(major=3, minor=15)),
     "Py_SETREF": Macro(name="Py_SETREF", added=PyVersion(major=3, minor=16)),
     "Py_XSETREF": Macro(name="Py_XSETREF", added=PyVersion(major=3, minor=16)),
+    "PyFrozenDict_Check": Macro(name="PyFrozenDict_Check", added=PyVersion(major=3, minor=16)),
+    "PyFrozenDict_CheckExact": Macro(
+        name="PyFrozenDict_CheckExact", added=PyVersion(major=3, minor=16)
+    ),
+    "PyAnyDict_CheckExact": Macro(name="PyAnyDict_CheckExact", added=PyVersion(major=3, minor=16)),
+    "PyAnyDict_Check": Macro(name="PyAnyDict_Check", added=PyVersion(major=3, minor=16)),
 }
 _DATAS: Final[dict[Symbol, Data]] = {
     Symbol(name="PyBaseObject_Type", visibility=None): Data(
@@ -6282,6 +6349,12 @@ _DATAS: Final[dict[Symbol, Data]] = {
     Symbol(name="Py_Version", visibility=None): Data(
         symbol=Symbol(name="Py_Version", visibility=None),
         added=PyVersion(major=3, minor=11),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyFrozenDict_Type", visibility=None): Data(
+        symbol=Symbol(name="PyFrozenDict_Type", visibility=None),
+        added=PyVersion(major=3, minor=16),
         ifdef=None,
         abi_only=False,
     ),
