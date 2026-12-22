@@ -114,6 +114,7 @@ _STRUCTS: Final[dict[str, Struct]] = {
     "PyThreadStateToken": OpaqueStruct(
         name="PyThreadStateToken", added=PyVersion(major=3, minor=15)
     ),
+    "PyListBuilder": OpaqueStruct(name="PyListBuilder", added=PyVersion(major=3, minor=16)),
 }
 _FUNCTIONS: Final[dict[Symbol, Function]] = {
     Symbol(name="PyType_FromSpec", visibility=None): Function(
@@ -5152,6 +5153,66 @@ _FUNCTIONS: Final[dict[Symbol, Function]] = {
         ifdef=None,
         abi_only=False,
     ),
+    Symbol(name="PyListBuilder_Create", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Create", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Finish", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Finish", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Discard", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Discard", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Append", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Append", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_AppendSteal", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_AppendSteal", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_Extend", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_Extend", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_ExtendArray", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_ExtendArray", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyListBuilder_ExtendArraySteal", visibility=None): Function(
+        symbol=Symbol(name="PyListBuilder_ExtendArraySteal", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyFrozenDict_New", visibility=None): Function(
+        symbol=Symbol(name="PyFrozenDict_New", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
+    Symbol(name="PyDict_AsFrozenDictAndClear", visibility=None): Function(
+        symbol=Symbol(name="PyDict_AsFrozenDictAndClear", visibility=None),
+        added=PyVersion(major=3, minor=16),
+        ifdef=None,
+        abi_only=False,
+    ),
 }
 _MACROS: Final[dict[str, Macro]] = {
     "Py_tp_dealloc": Macro(name="Py_tp_dealloc", added=PyVersion(major=3, minor=2)),
@@ -5317,6 +5378,24 @@ _MACROS: Final[dict[str, Macro]] = {
         name="Py_mod_multiple_interpreters", added=PyVersion(major=3, minor=12)
     ),
     "Py_mod_gil": Macro(name="Py_mod_gil", added=PyVersion(major=3, minor=13)),
+    "Py_CONSTANT_NONE": Macro(name="Py_CONSTANT_NONE", added=PyVersion(major=3, minor=13)),
+    "Py_CONSTANT_FALSE": Macro(name="Py_CONSTANT_FALSE", added=PyVersion(major=3, minor=13)),
+    "Py_CONSTANT_TRUE": Macro(name="Py_CONSTANT_TRUE", added=PyVersion(major=3, minor=13)),
+    "Py_CONSTANT_ELLIPSIS": Macro(name="Py_CONSTANT_ELLIPSIS", added=PyVersion(major=3, minor=13)),
+    "Py_CONSTANT_NOT_IMPLEMENTED": Macro(
+        name="Py_CONSTANT_NOT_IMPLEMENTED", added=PyVersion(major=3, minor=13)
+    ),
+    "Py_CONSTANT_ZERO": Macro(name="Py_CONSTANT_ZERO", added=PyVersion(major=3, minor=13)),
+    "Py_CONSTANT_ONE": Macro(name="Py_CONSTANT_ONE", added=PyVersion(major=3, minor=13)),
+    "Py_CONSTANT_EMPTY_STR": Macro(
+        name="Py_CONSTANT_EMPTY_STR", added=PyVersion(major=3, minor=13)
+    ),
+    "Py_CONSTANT_EMPTY_BYTES": Macro(
+        name="Py_CONSTANT_EMPTY_BYTES", added=PyVersion(major=3, minor=13)
+    ),
+    "Py_CONSTANT_EMPTY_TUPLE": Macro(
+        name="Py_CONSTANT_EMPTY_TUPLE", added=PyVersion(major=3, minor=13)
+    ),
     "Py_ASNATIVEBYTES_DEFAULTS": Macro(
         name="Py_ASNATIVEBYTES_DEFAULTS", added=PyVersion(major=3, minor=14)
     ),
@@ -5383,6 +5462,312 @@ _MACROS: Final[dict[str, Macro]] = {
     "Py_tp_flags": Macro(name="Py_tp_flags", added=PyVersion(major=3, minor=15)),
     "Py_tp_metaclass": Macro(name="Py_tp_metaclass", added=PyVersion(major=3, minor=15)),
     "Py_tp_module": Macro(name="Py_tp_module", added=PyVersion(major=3, minor=15)),
+    "Py_CONSTANT_Exc_ArithmeticError": Macro(
+        name="Py_CONSTANT_Exc_ArithmeticError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_AssertionError": Macro(
+        name="Py_CONSTANT_Exc_AssertionError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_AttributeError": Macro(
+        name="Py_CONSTANT_Exc_AttributeError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_BaseException": Macro(
+        name="Py_CONSTANT_Exc_BaseException", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_BaseExceptionGroup": Macro(
+        name="Py_CONSTANT_Exc_BaseExceptionGroup", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_BlockingIOError": Macro(
+        name="Py_CONSTANT_Exc_BlockingIOError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_BrokenPipeError": Macro(
+        name="Py_CONSTANT_Exc_BrokenPipeError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_BufferError": Macro(
+        name="Py_CONSTANT_Exc_BufferError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_BytesWarning": Macro(
+        name="Py_CONSTANT_Exc_BytesWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ChildProcessError": Macro(
+        name="Py_CONSTANT_Exc_ChildProcessError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ConnectionAbortedError": Macro(
+        name="Py_CONSTANT_Exc_ConnectionAbortedError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ConnectionError": Macro(
+        name="Py_CONSTANT_Exc_ConnectionError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ConnectionRefusedError": Macro(
+        name="Py_CONSTANT_Exc_ConnectionRefusedError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ConnectionResetError": Macro(
+        name="Py_CONSTANT_Exc_ConnectionResetError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_DeprecationWarning": Macro(
+        name="Py_CONSTANT_Exc_DeprecationWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_EOFError": Macro(
+        name="Py_CONSTANT_Exc_EOFError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_EncodingWarning": Macro(
+        name="Py_CONSTANT_Exc_EncodingWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_Exception": Macro(
+        name="Py_CONSTANT_Exc_Exception", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_FileExistsError": Macro(
+        name="Py_CONSTANT_Exc_FileExistsError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_FileNotFoundError": Macro(
+        name="Py_CONSTANT_Exc_FileNotFoundError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_FloatingPointError": Macro(
+        name="Py_CONSTANT_Exc_FloatingPointError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_FutureWarning": Macro(
+        name="Py_CONSTANT_Exc_FutureWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_GeneratorExit": Macro(
+        name="Py_CONSTANT_Exc_GeneratorExit", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ImportError": Macro(
+        name="Py_CONSTANT_Exc_ImportError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ImportWarning": Macro(
+        name="Py_CONSTANT_Exc_ImportWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_IndentationError": Macro(
+        name="Py_CONSTANT_Exc_IndentationError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_IndexError": Macro(
+        name="Py_CONSTANT_Exc_IndexError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_InterruptedError": Macro(
+        name="Py_CONSTANT_Exc_InterruptedError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_IsADirectoryError": Macro(
+        name="Py_CONSTANT_Exc_IsADirectoryError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_KeyError": Macro(
+        name="Py_CONSTANT_Exc_KeyError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_KeyboardInterrupt": Macro(
+        name="Py_CONSTANT_Exc_KeyboardInterrupt", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_LookupError": Macro(
+        name="Py_CONSTANT_Exc_LookupError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_MemoryError": Macro(
+        name="Py_CONSTANT_Exc_MemoryError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ModuleNotFoundError": Macro(
+        name="Py_CONSTANT_Exc_ModuleNotFoundError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_NameError": Macro(
+        name="Py_CONSTANT_Exc_NameError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_NotADirectoryError": Macro(
+        name="Py_CONSTANT_Exc_NotADirectoryError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_NotImplementedError": Macro(
+        name="Py_CONSTANT_Exc_NotImplementedError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_OSError": Macro(
+        name="Py_CONSTANT_Exc_OSError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_OverflowError": Macro(
+        name="Py_CONSTANT_Exc_OverflowError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_PendingDeprecationWarning": Macro(
+        name="Py_CONSTANT_Exc_PendingDeprecationWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_PermissionError": Macro(
+        name="Py_CONSTANT_Exc_PermissionError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ProcessLookupError": Macro(
+        name="Py_CONSTANT_Exc_ProcessLookupError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_RecursionError": Macro(
+        name="Py_CONSTANT_Exc_RecursionError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ReferenceError": Macro(
+        name="Py_CONSTANT_Exc_ReferenceError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ResourceWarning": Macro(
+        name="Py_CONSTANT_Exc_ResourceWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_RuntimeError": Macro(
+        name="Py_CONSTANT_Exc_RuntimeError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_RuntimeWarning": Macro(
+        name="Py_CONSTANT_Exc_RuntimeWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_StopAsyncIteration": Macro(
+        name="Py_CONSTANT_Exc_StopAsyncIteration", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_StopIteration": Macro(
+        name="Py_CONSTANT_Exc_StopIteration", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_SyntaxError": Macro(
+        name="Py_CONSTANT_Exc_SyntaxError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_SyntaxWarning": Macro(
+        name="Py_CONSTANT_Exc_SyntaxWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_SystemError": Macro(
+        name="Py_CONSTANT_Exc_SystemError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_SystemExit": Macro(
+        name="Py_CONSTANT_Exc_SystemExit", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_TabError": Macro(
+        name="Py_CONSTANT_Exc_TabError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_TimeoutError": Macro(
+        name="Py_CONSTANT_Exc_TimeoutError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_TypeError": Macro(
+        name="Py_CONSTANT_Exc_TypeError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_UnboundLocalError": Macro(
+        name="Py_CONSTANT_Exc_UnboundLocalError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_UnicodeDecodeError": Macro(
+        name="Py_CONSTANT_Exc_UnicodeDecodeError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_UnicodeEncodeError": Macro(
+        name="Py_CONSTANT_Exc_UnicodeEncodeError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_UnicodeError": Macro(
+        name="Py_CONSTANT_Exc_UnicodeError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_UnicodeTranslateError": Macro(
+        name="Py_CONSTANT_Exc_UnicodeTranslateError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_UnicodeWarning": Macro(
+        name="Py_CONSTANT_Exc_UnicodeWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_UserWarning": Macro(
+        name="Py_CONSTANT_Exc_UserWarning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ValueError": Macro(
+        name="Py_CONSTANT_Exc_ValueError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_Warning": Macro(
+        name="Py_CONSTANT_Exc_Warning", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Exc_ZeroDivisionError": Macro(
+        name="Py_CONSTANT_Exc_ZeroDivisionError", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_BaseObject_Type": Macro(
+        name="Py_CONSTANT_BaseObject_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Bool_Type": Macro(
+        name="Py_CONSTANT_Bool_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_ByteArray_Type": Macro(
+        name="Py_CONSTANT_ByteArray_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Bytes_Type": Macro(
+        name="Py_CONSTANT_Bytes_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_CFunction_Type": Macro(
+        name="Py_CONSTANT_CFunction_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Capsule_Type": Macro(
+        name="Py_CONSTANT_Capsule_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_ClassMethodDescr_Type": Macro(
+        name="Py_CONSTANT_ClassMethodDescr_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Complex_Type": Macro(
+        name="Py_CONSTANT_Complex_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_DictProxy_Type": Macro(
+        name="Py_CONSTANT_DictProxy_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Dict_Type": Macro(
+        name="Py_CONSTANT_Dict_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Ellipsis_Type": Macro(
+        name="Py_CONSTANT_Ellipsis_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Enum_Type": Macro(
+        name="Py_CONSTANT_Enum_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Filter_Type": Macro(
+        name="Py_CONSTANT_Filter_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Float_Type": Macro(
+        name="Py_CONSTANT_Float_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_FrozenSet_Type": Macro(
+        name="Py_CONSTANT_FrozenSet_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_GetSetDescr_Type": Macro(
+        name="Py_CONSTANT_GetSetDescr_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_List_Type": Macro(
+        name="Py_CONSTANT_List_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Long_Type": Macro(
+        name="Py_CONSTANT_Long_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Map_Type": Macro(name="Py_CONSTANT_Map_Type", added=PyVersion(major=3, minor=16)),
+    "Py_CONSTANT_MemberDescr_Type": Macro(
+        name="Py_CONSTANT_MemberDescr_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_MemoryView_Type": Macro(
+        name="Py_CONSTANT_MemoryView_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_MethodDescr_Type": Macro(
+        name="Py_CONSTANT_MethodDescr_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Module_Type": Macro(
+        name="Py_CONSTANT_Module_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Property_Type": Macro(
+        name="Py_CONSTANT_Property_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Range_Type": Macro(
+        name="Py_CONSTANT_Range_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Reversed_Type": Macro(
+        name="Py_CONSTANT_Reversed_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Set_Type": Macro(name="Py_CONSTANT_Set_Type", added=PyVersion(major=3, minor=16)),
+    "Py_CONSTANT_Slice_Type": Macro(
+        name="Py_CONSTANT_Slice_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Super_Type": Macro(
+        name="Py_CONSTANT_Super_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_TraceBack_Type": Macro(
+        name="Py_CONSTANT_TraceBack_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Tuple_Type": Macro(
+        name="Py_CONSTANT_Tuple_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Type_Type": Macro(
+        name="Py_CONSTANT_Type_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Unicode_Type": Macro(
+        name="Py_CONSTANT_Unicode_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_WrapperDescr_Type": Macro(
+        name="Py_CONSTANT_WrapperDescr_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Zip_Type": Macro(name="Py_CONSTANT_Zip_Type", added=PyVersion(major=3, minor=16)),
+    "Py_CONSTANT_GenericAlias_Type": Macro(
+        name="Py_CONSTANT_GenericAlias_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_Method_Type": Macro(
+        name="Py_CONSTANT_Method_Type", added=PyVersion(major=3, minor=16)
+    ),
+    "Py_CONSTANT_FrozenDict_Type": Macro(
+        name="Py_CONSTANT_FrozenDict_Type", added=PyVersion(major=3, minor=16)
+    ),
     "Py_BEGIN_ALLOW_THREADS": Macro(
         name="Py_BEGIN_ALLOW_THREADS", added=PyVersion(major=3, minor=2)
     ),
@@ -5421,19 +5806,25 @@ _MACROS: Final[dict[str, Macro]] = {
     "PySlot_PTR_STATIC": Macro(name="PySlot_PTR_STATIC", added=PyVersion(major=3, minor=15)),
     "Py_SETREF": Macro(name="Py_SETREF", added=PyVersion(major=3, minor=16)),
     "Py_XSETREF": Macro(name="Py_XSETREF", added=PyVersion(major=3, minor=16)),
+    "PyFrozenDict_Check": Macro(name="PyFrozenDict_Check", added=PyVersion(major=3, minor=16)),
+    "PyFrozenDict_CheckExact": Macro(
+        name="PyFrozenDict_CheckExact", added=PyVersion(major=3, minor=16)
+    ),
+    "PyAnyDict_CheckExact": Macro(name="PyAnyDict_CheckExact", added=PyVersion(major=3, minor=16)),
+    "PyAnyDict_Check": Macro(name="PyAnyDict_Check", added=PyVersion(major=3, minor=16)),
 }
 _DATAS: Final[dict[Symbol, Data]] = {
     Symbol(name="PyBaseObject_Type", visibility=None): Data(
         symbol=Symbol(name="PyBaseObject_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyBool_Type", visibility=None): Data(
         symbol=Symbol(name="PyBool_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyByteArrayIter_Type", visibility=None): Data(
         symbol=Symbol(name="PyByteArrayIter_Type", visibility=None),
@@ -5445,7 +5836,7 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyByteArray_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyBytesIter_Type", visibility=None): Data(
         symbol=Symbol(name="PyBytesIter_Type", visibility=None),
@@ -5457,13 +5848,13 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyBytes_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyCFunction_Type", visibility=None): Data(
         symbol=Symbol(name="PyCFunction_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyCallIter_Type", visibility=None): Data(
         symbol=Symbol(name="PyCallIter_Type", visibility=None),
@@ -5475,19 +5866,19 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyCapsule_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyClassMethodDescr_Type", visibility=None): Data(
         symbol=Symbol(name="PyClassMethodDescr_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyComplex_Type", visibility=None): Data(
         symbol=Symbol(name="PyComplex_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyDictItems_Type", visibility=None): Data(
         symbol=Symbol(name="PyDictItems_Type", visibility=None),
@@ -5523,7 +5914,7 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyDictProxy_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyDictValues_Type", visibility=None): Data(
         symbol=Symbol(name="PyDictValues_Type", visibility=None),
@@ -5535,325 +5926,325 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyDict_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyEllipsis_Type", visibility=None): Data(
         symbol=Symbol(name="PyEllipsis_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyEnum_Type", visibility=None): Data(
         symbol=Symbol(name="PyEnum_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ArithmeticError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ArithmeticError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_AssertionError", visibility=None): Data(
         symbol=Symbol(name="PyExc_AssertionError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_AttributeError", visibility=None): Data(
         symbol=Symbol(name="PyExc_AttributeError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_BaseException", visibility=None): Data(
         symbol=Symbol(name="PyExc_BaseException", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_BufferError", visibility=None): Data(
         symbol=Symbol(name="PyExc_BufferError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_BytesWarning", visibility=None): Data(
         symbol=Symbol(name="PyExc_BytesWarning", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_DeprecationWarning", visibility=None): Data(
         symbol=Symbol(name="PyExc_DeprecationWarning", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_EOFError", visibility=None): Data(
         symbol=Symbol(name="PyExc_EOFError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_EnvironmentError", visibility=None): Data(
         symbol=Symbol(name="PyExc_EnvironmentError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_Exception", visibility=None): Data(
         symbol=Symbol(name="PyExc_Exception", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_FloatingPointError", visibility=None): Data(
         symbol=Symbol(name="PyExc_FloatingPointError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_FutureWarning", visibility=None): Data(
         symbol=Symbol(name="PyExc_FutureWarning", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_GeneratorExit", visibility=None): Data(
         symbol=Symbol(name="PyExc_GeneratorExit", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_IOError", visibility=None): Data(
         symbol=Symbol(name="PyExc_IOError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ImportError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ImportError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ImportWarning", visibility=None): Data(
         symbol=Symbol(name="PyExc_ImportWarning", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_IndentationError", visibility=None): Data(
         symbol=Symbol(name="PyExc_IndentationError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_IndexError", visibility=None): Data(
         symbol=Symbol(name="PyExc_IndexError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_KeyError", visibility=None): Data(
         symbol=Symbol(name="PyExc_KeyError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_KeyboardInterrupt", visibility=None): Data(
         symbol=Symbol(name="PyExc_KeyboardInterrupt", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_LookupError", visibility=None): Data(
         symbol=Symbol(name="PyExc_LookupError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_MemoryError", visibility=None): Data(
         symbol=Symbol(name="PyExc_MemoryError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_NameError", visibility=None): Data(
         symbol=Symbol(name="PyExc_NameError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_NotImplementedError", visibility=None): Data(
         symbol=Symbol(name="PyExc_NotImplementedError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_OSError", visibility=None): Data(
         symbol=Symbol(name="PyExc_OSError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_OverflowError", visibility=None): Data(
         symbol=Symbol(name="PyExc_OverflowError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_PendingDeprecationWarning", visibility=None): Data(
         symbol=Symbol(name="PyExc_PendingDeprecationWarning", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ReferenceError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ReferenceError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_RuntimeError", visibility=None): Data(
         symbol=Symbol(name="PyExc_RuntimeError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_RuntimeWarning", visibility=None): Data(
         symbol=Symbol(name="PyExc_RuntimeWarning", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_StopIteration", visibility=None): Data(
         symbol=Symbol(name="PyExc_StopIteration", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_SyntaxError", visibility=None): Data(
         symbol=Symbol(name="PyExc_SyntaxError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_SyntaxWarning", visibility=None): Data(
         symbol=Symbol(name="PyExc_SyntaxWarning", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_SystemError", visibility=None): Data(
         symbol=Symbol(name="PyExc_SystemError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_SystemExit", visibility=None): Data(
         symbol=Symbol(name="PyExc_SystemExit", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_TabError", visibility=None): Data(
         symbol=Symbol(name="PyExc_TabError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_TypeError", visibility=None): Data(
         symbol=Symbol(name="PyExc_TypeError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_UnboundLocalError", visibility=None): Data(
         symbol=Symbol(name="PyExc_UnboundLocalError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_UnicodeDecodeError", visibility=None): Data(
         symbol=Symbol(name="PyExc_UnicodeDecodeError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_UnicodeEncodeError", visibility=None): Data(
         symbol=Symbol(name="PyExc_UnicodeEncodeError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_UnicodeError", visibility=None): Data(
         symbol=Symbol(name="PyExc_UnicodeError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_UnicodeTranslateError", visibility=None): Data(
         symbol=Symbol(name="PyExc_UnicodeTranslateError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_UnicodeWarning", visibility=None): Data(
         symbol=Symbol(name="PyExc_UnicodeWarning", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_UserWarning", visibility=None): Data(
         symbol=Symbol(name="PyExc_UserWarning", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ValueError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ValueError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_Warning", visibility=None): Data(
         symbol=Symbol(name="PyExc_Warning", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ZeroDivisionError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ZeroDivisionError", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyFilter_Type", visibility=None): Data(
         symbol=Symbol(name="PyFilter_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyFloat_Type", visibility=None): Data(
         symbol=Symbol(name="PyFloat_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyFrozenSet_Type", visibility=None): Data(
         symbol=Symbol(name="PyFrozenSet_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyGetSetDescr_Type", visibility=None): Data(
         symbol=Symbol(name="PyGetSetDescr_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyListIter_Type", visibility=None): Data(
         symbol=Symbol(name="PyListIter_Type", visibility=None),
@@ -5871,7 +6262,7 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyList_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyLongRangeIter_Type", visibility=None): Data(
         symbol=Symbol(name="PyLongRangeIter_Type", visibility=None),
@@ -5883,37 +6274,37 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyLong_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyMap_Type", visibility=None): Data(
         symbol=Symbol(name="PyMap_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyMemberDescr_Type", visibility=None): Data(
         symbol=Symbol(name="PyMemberDescr_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyMemoryView_Type", visibility=None): Data(
         symbol=Symbol(name="PyMemoryView_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyMethodDescr_Type", visibility=None): Data(
         symbol=Symbol(name="PyMethodDescr_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyModule_Type", visibility=None): Data(
         symbol=Symbol(name="PyModule_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyOS_InputHook", visibility=None): Data(
         symbol=Symbol(name="PyOS_InputHook", visibility=None),
@@ -5925,7 +6316,7 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyProperty_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyRangeIter_Type", visibility=None): Data(
         symbol=Symbol(name="PyRangeIter_Type", visibility=None),
@@ -5937,13 +6328,13 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyRange_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyReversed_Type", visibility=None): Data(
         symbol=Symbol(name="PyReversed_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PySeqIter_Type", visibility=None): Data(
         symbol=Symbol(name="PySeqIter_Type", visibility=None),
@@ -5961,25 +6352,25 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PySet_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PySlice_Type", visibility=None): Data(
         symbol=Symbol(name="PySlice_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PySuper_Type", visibility=None): Data(
         symbol=Symbol(name="PySuper_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyTraceBack_Type", visibility=None): Data(
         symbol=Symbol(name="PyTraceBack_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyTupleIter_Type", visibility=None): Data(
         symbol=Symbol(name="PyTupleIter_Type", visibility=None),
@@ -5991,13 +6382,13 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyTuple_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyType_Type", visibility=None): Data(
         symbol=Symbol(name="PyType_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyUnicodeIter_Type", visibility=None): Data(
         symbol=Symbol(name="PyUnicodeIter_Type", visibility=None),
@@ -6009,19 +6400,19 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyUnicode_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyWrapperDescr_Type", visibility=None): Data(
         symbol=Symbol(name="PyWrapperDescr_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyZip_Type", visibility=None): Data(
         symbol=Symbol(name="PyZip_Type", visibility=None),
         added=PyVersion(major=3, minor=2),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="Py_FileSystemDefaultEncoding", visibility=None): Data(
         symbol=Symbol(name="Py_FileSystemDefaultEncoding", visibility=None),
@@ -6099,121 +6490,121 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyExc_ModuleNotFoundError", visibility=None),
         added=PyVersion(major=3, minor=6),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_BlockingIOError", visibility=None): Data(
         symbol=Symbol(name="PyExc_BlockingIOError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_BrokenPipeError", visibility=None): Data(
         symbol=Symbol(name="PyExc_BrokenPipeError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ChildProcessError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ChildProcessError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ConnectionAbortedError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ConnectionAbortedError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ConnectionError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ConnectionError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ConnectionRefusedError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ConnectionRefusedError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ConnectionResetError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ConnectionResetError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_FileExistsError", visibility=None): Data(
         symbol=Symbol(name="PyExc_FileExistsError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_FileNotFoundError", visibility=None): Data(
         symbol=Symbol(name="PyExc_FileNotFoundError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_InterruptedError", visibility=None): Data(
         symbol=Symbol(name="PyExc_InterruptedError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_IsADirectoryError", visibility=None): Data(
         symbol=Symbol(name="PyExc_IsADirectoryError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_NotADirectoryError", visibility=None): Data(
         symbol=Symbol(name="PyExc_NotADirectoryError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_PermissionError", visibility=None): Data(
         symbol=Symbol(name="PyExc_PermissionError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ProcessLookupError", visibility=None): Data(
         symbol=Symbol(name="PyExc_ProcessLookupError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_RecursionError", visibility=None): Data(
         symbol=Symbol(name="PyExc_RecursionError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_ResourceWarning", visibility=None): Data(
         symbol=Symbol(name="PyExc_ResourceWarning", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_StopAsyncIteration", visibility=None): Data(
         symbol=Symbol(name="PyExc_StopAsyncIteration", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_TimeoutError", visibility=None): Data(
         symbol=Symbol(name="PyExc_TimeoutError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyExc_WindowsError", visibility=None): Data(
         symbol=Symbol(name="PyExc_WindowsError", visibility=None),
         added=PyVersion(major=3, minor=7),
         ifdef=FeatureMacro(name="MS_WINDOWS", doc="on Windows", windows=True),
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="Py_UTF8Mode", visibility=None): Data(
         symbol=Symbol(name="Py_UTF8Mode", visibility=None),
@@ -6243,7 +6634,7 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="Py_GenericAliasType", visibility=None),
         added=PyVersion(major=3, minor=9),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="Py_FileSystemDefaultEncodeErrors", visibility=None): Data(
         symbol=Symbol(name="Py_FileSystemDefaultEncodeErrors", visibility=None),
@@ -6255,7 +6646,7 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyExc_EncodingWarning", visibility=None),
         added=PyVersion(major=3, minor=10),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="_Py_RefTotal", visibility=None): Data(
         symbol=Symbol(name="_Py_RefTotal", visibility=None),
@@ -6271,7 +6662,7 @@ _DATAS: Final[dict[Symbol, Data]] = {
         symbol=Symbol(name="PyExc_BaseExceptionGroup", visibility=None),
         added=PyVersion(major=3, minor=11),
         ifdef=None,
-        abi_only=False,
+        abi_only=True,
     ),
     Symbol(name="PyStructSequence_UnnamedField", visibility=None): Data(
         symbol=Symbol(name="PyStructSequence_UnnamedField", visibility=None),
