@@ -1,9 +1,9 @@
 [project]
 name = "abi3info"
-version = "2026.09.25"
+version = "2026.12.29"
 description = "A library for abi3 and other CPython API information"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "William Woodruff", email = "william@yossarian.net" }]
